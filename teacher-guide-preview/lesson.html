@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Тәҗвид 2 · Методик дәрес</title>
-  <link rel="stylesheet" href="style.css?v=20261207-4">
+  <meta name="description" content="Тәҗвид 2: укытучы өчен методик дәрес. Татарча һәм русча аңлатмалар.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Тәҗвид 2 · Укыту методикасы">
+  <meta property="og:description" content="Кагыйдәдән — дөрес укуга. Татарча һәм русча методик дәресләр.">
+  <meta property="og:image" content="https://sajidaturseb.github.io/tajwid2-course/teacher-guide-preview/share-cover.jpg">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=20261207-5">
 </head>
 <body>
   <div class="shell lesson-shell">
@@ -60,7 +68,7 @@
       const schema=section(d.schemaTitle,'schema-section');
       schema.append(node('div','decision-line',decisionLines[lessonNumber][lang]));
       const cards=node('div','rule-grid');
-      d.rules.forEach((rule,i)=>{const card=node('article','rule-card rule-card-'+((i%5)+1));const top=node('div','rule-card-top');top.append(node('span','rule-index',String(i+1).padStart(2,'0')),node('h3','',rule.title));card.append(top);if(rule.ar){const ar=node('div','arabic-example',rule.ar);ar.lang='ar';ar.dir='rtl';card.append(ar)}card.append(audienceList(view.rules[i].points));if(lessonNumber===1&&i===3){const alifs=node('div','alif-panel');alifs.append(node('h4','',view.alifs.title));const grid=node('div','alif-grid');view.alifs.items.forEach(([word,ref])=>{const item=node('div','alif-item');const a=node('span','',word);a.lang='ar';a.dir='rtl';item.append(a);if(ref)item.append(node('small','',ref));grid.append(item)});alifs.append(grid,node('p','alif-note',view.alifs.note));card.append(alifs)}const cue=node('p','teacher-cue',view.rules[i].teacher);cue.dataset.label=lang==='tt'?'УКЫТУЧЫГА':'ПРЕПОДАВАТЕЛЮ';card.append(cue);cards.append(card)});schema.append(cards);
+      d.rules.forEach((rule,i)=>{const card=node('article','rule-card rule-card-'+((i%7)+1));const top=node('div','rule-card-top');top.append(node('span','rule-index',String(i+1).padStart(2,'0')),node('h3','',rule.title));card.append(top);if(rule.ar){const ar=node('div','arabic-example',rule.ar);ar.lang='ar';ar.dir='rtl';card.append(ar)}card.append(audienceList(view.rules[i].points));if(lessonNumber===1&&i===3){const alifs=node('div','alif-panel');alifs.append(node('h4','',view.alifs.title));const grid=node('div','alif-grid');view.alifs.items.forEach(([word,ref])=>{const item=node('div','alif-item');const a=node('span','',word);a.lang='ar';a.dir='rtl';item.append(a);if(ref)item.append(node('small','',ref));grid.append(item)});alifs.append(grid,node('p','alif-note',view.alifs.note));card.append(alifs)}const cue=node('p','teacher-cue',view.rules[i].teacher);cue.dataset.label=lang==='tt'?'УКЫТУЧЫГА':'ПРЕПОДАВАТЕЛЮ';card.append(cue);cards.append(card)});schema.append(cards);
       const flow=section(d.flowTitle,'flow-section');
       const timeline=node('div','timeline');
       d.flow.forEach((step,i)=>{const item=node('article','timeline-item');item.append(node('span','timeline-num',String(i+1).padStart(2,'0')));const body=node('div');body.append(node('h3','',step.title),node('p','flow-teacher',view.flow[i][0]),node('p','student-action',view.flow[i][1]));item.append(body);timeline.append(item)});flow.append(timeline);
