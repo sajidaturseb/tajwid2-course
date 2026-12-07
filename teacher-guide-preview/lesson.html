@@ -80,7 +80,7 @@
       if(d.teacherNote){const n=node('aside','teacher-note');n.append(node('h3','',d.teacherNote.title),node('p','',d.teacherNote.text));home.append(n)}
       const bottom=node('nav','lesson-bottom-nav');const back=node('a','back','← '+(lang==='tt'?'Картага кайту':'Вернуться к карте'));back.href='index.html?lang='+lang+'#map';bottom.append(back);if(!next.hidden){const f=node('a','next-action',lang==='tt'?'Киләсе дәрес →':'Следующее занятие →');f.href=next.href;bottom.append(f)}root.append(bottom);
     }
-    document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;render()}));
+    document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()}));
     render();
   </script>
 </body>
