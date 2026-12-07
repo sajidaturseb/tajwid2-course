@@ -82,7 +82,7 @@
       .masthead .langs{background:#fff8e9e8;border:1px solid #d9a55e;box-shadow:0 3px 10px #8b441d30}
       .masthead .langs button{color:#71391a}
       .masthead .langs button.active{background:#a85620;color:#fff}
-      .hero{min-height:440px;padding:125px 22px 72px;background-image:url("hero-amber-mobile-v1.png");background-position:center top;background-size:cover}
+      .hero{min-height:410px;padding:110px 22px 62px;background-image:url("hero-amber-mobile-v1.png");background-position:center top;background-size:cover}
       .hero .arch{padding:10px 6px}
       .hero h1{font-size:clamp(42px,12vw,58px)}
       .hero-sub{font-size:clamp(18px,5vw,23px)}
