@@ -75,7 +75,25 @@
     .notice{margin-top:20px;padding:18px 20px;border-radius:16px;background:#fff0d7;border-left:5px solid var(--gold);font-weight:700}
     .footer{text-align:center;color:#8e6951;padding-top:24px;font-size:14px}
     [hidden]{display:none!important}
-    @media(max-width:750px){.shell{padding:8px 9px 40px}.hero{min-height:490px;padding:145px 12px 68px;background-image:url("hero-amber-mobile-v1.png");background-position:center;background-size:cover}.hero .arch{padding:18px 10px}.topbar{padding:12px 15px}.brand{font-size:11px}.intro-opening{grid-template-columns:1fr;gap:18px}.intro-emblem{min-height:235px}.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}.feature-grid,.teacher-grid,.map{grid-template-columns:1fr}.panel{padding:22px 18px}.map-head{display:block}.map-head p{margin-top:7px}.map-card{min-height:86px}.hero-note{font-size:15px}.arabic-row{gap:7px}.arabic-token{font-size:38px}}
+    @media(max-width:750px){
+      .shell{padding:8px 9px 40px}
+      .masthead .topbar{position:absolute;z-index:2;left:0;right:0;bottom:13px;justify-content:center;padding:0;background:none;border:0}
+      .masthead .brand{display:none}
+      .masthead .langs{background:#fff8e9e8;border:1px solid #d9a55e;box-shadow:0 3px 10px #8b441d30}
+      .masthead .langs button{color:#71391a}
+      .masthead .langs button.active{background:#a85620;color:#fff}
+      .hero{min-height:440px;padding:125px 22px 72px;background-image:url("hero-amber-mobile-v1.png");background-position:center top;background-size:cover}
+      .hero .arch{padding:10px 6px}
+      .hero h1{font-size:clamp(42px,12vw,58px)}
+      .hero-sub{font-size:clamp(18px,5vw,23px)}
+      .hero-note{font-size:14px}
+      .topbar{padding:12px 15px}.brand{font-size:11px}
+      .intro-opening{grid-template-columns:1fr;gap:18px}.intro-emblem{min-height:235px}
+      .steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}
+      .feature-grid,.teacher-grid,.map{grid-template-columns:1fr}
+      .panel{padding:22px 18px}.map-head{display:block}.map-head p{margin-top:7px}.map-card{min-height:86px}
+      .arabic-row{gap:7px}.arabic-token{font-size:38px}
+    }
 
     /* Teacher lesson pages */
     .lesson-masthead{overflow:hidden;border-radius:26px 26px 14px 14px;border:2px solid #e2a549;box-shadow:0 14px 28px #8c421f20;background:linear-gradient(120deg,#a44616,#e48928 60%,#ffb441);color:#fff}
