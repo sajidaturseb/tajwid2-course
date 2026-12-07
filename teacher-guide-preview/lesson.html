@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Тәҗвид 2 · Методик дәрес</title>
-  <link rel="stylesheet" href="style.css?v=20261207-3">
+  <link rel="stylesheet" href="style.css?v=20261207-4">
 </head>
 <body>
   <div class="shell lesson-shell">
@@ -16,8 +16,6 @@
       <div class="lesson-head">
         <p class="lesson-overline" id="lessonKicker"></p>
         <h1 id="lessonTitle"></h1>
-        <p id="lessonLead"></p>
-        <div class="lesson-chip-row"><span id="sourceChip"></span><span id="lessonGoalChip"></span></div>
       </div>
     </header>
     <nav class="lesson-nav"><a href="index.html" id="mapLink">← Дәресләр картасы</a><div><a id="prevLink" hidden></a><a id="nextLink" hidden></a></div></nav>
@@ -26,6 +24,7 @@
   </div>
   <script src="lesson-data.js"></script>
   <script src="lesson-data-more.js"></script>
+  <script src="presentation-data.js"></script>
   <script>
     const lessonNumber = Math.min(3,Math.max(1,Number(new URLSearchParams(location.search).get('n'))||1));
     const data=window.METHOD_LESSONS[lessonNumber];
@@ -37,16 +36,14 @@
     };
     function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
     function arabic(text){const el=node('span','arabic-inline',text);el.lang='ar';el.dir='rtl';return el}
+    function audienceList(items){const list=node('ul','audience-list');items.forEach(t=>list.append(node('li','',t)));return list}
     function section(title,cls){const el=node('section','lesson-section '+(cls||''));el.append(node('h2','',title));document.getElementById('lessonRoot').append(el);return el}
     function render(){
-      const d=data[lang],root=document.getElementById('lessonRoot');root.replaceChildren();
+      const d=data[lang],view=window.METHOD_PRESENTATION[lessonNumber][lang],root=document.getElementById('lessonRoot');root.replaceChildren();
       document.documentElement.lang=lang;document.title=d.title+' · '+(lang==='tt'?'Тәҗвид 2':'Таджвид 2');
       document.getElementById('guideBrand').textContent=lang==='tt'?'УКЫТУ МЕТОДИКАСЫ · ТӘҖВИД 2':'МЕТОДИКА ПРЕПОДАВАНИЯ · ТАДЖВИД 2';
       document.getElementById('lessonKicker').textContent=(lang==='tt'?'МЕТОДИК ДӘРЕС ':'МЕТОДИЧЕСКОЕ ЗАНЯТИЕ ')+String(lessonNumber).padStart(2,'0');
       document.getElementById('lessonTitle').textContent=d.title;
-      document.getElementById('lessonLead').textContent=d.lead;
-      document.getElementById('sourceChip').textContent=(lang==='tt'?'Укучы дәресләре: ':'Уроки ученика: ')+data.sources;
-      document.getElementById('lessonGoalChip').textContent=lang==='tt'?'Төп нәтиҗә — дөрес уку':'Главный результат — правильное чтение';
       document.getElementById('mapLink').textContent=lang==='tt'?'← Дәресләр картасы':'← Карта занятий';
       document.getElementById('mapLink').href='index.html?lang='+lang+'#map';
       document.getElementById('lessonFooter').textContent=lang==='tt'?'Тәҗвид 2 · Укытучы өчен методик кулланма':'Таджвид 2 · Методическое пособие для преподавателя';
@@ -56,28 +53,25 @@
       if(!next.hidden){next.href='lesson.html?n='+(lessonNumber+1)+'&lang='+lang;next.textContent=lang==='tt'?'Киләсе дәрес →':'Следующее занятие →'}
       document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
       const outcome=section(d.outcomeTitle,'outcome-section');
-      outcome.append(node('p','outcome-text',d.outcome));
+      outcome.append(audienceList(view.outcome));
       const start=section(d.startTitle,'start-section');
-      start.append(node('p','diagnostic-question',d.startQuestion));
-      const answer=node('details','answer-reveal');answer.append(node('summary','',d.answerLabel),node('p','',d.startAnswer));start.append(answer);
+      const opening=node('div','opening-arabic',view.start.ar);opening.lang='ar';opening.dir='rtl';start.append(opening,node('p','diagnostic-question',view.start.question));
+      const answer=node('details','answer-reveal');answer.append(node('summary','',d.answerLabel),node('p','',view.start.answer));start.append(answer);
       const schema=section(d.schemaTitle,'schema-section');
-      schema.append(node('p','section-intro',d.schemaIntro));
       schema.append(node('div','decision-line',decisionLines[lessonNumber][lang]));
       const cards=node('div','rule-grid');
-      d.rules.forEach((rule,i)=>{const card=node('article','rule-card rule-card-'+((i%5)+1));const top=node('div','rule-card-top');top.append(node('span','rule-index',String(i+1).padStart(2,'0')),node('h3','',rule.title));card.append(top);if(rule.ar){const ar=node('div','arabic-example',rule.ar);ar.lang='ar';ar.dir='rtl';card.append(ar)}card.append(node('p','rule-text',rule.rule));card.append(node('p','teacher-cue',d.teacherLabel+' '+rule.show));cards.append(card)});schema.append(cards);
-      if(d.special){const special=node('aside','special-note');special.append(node('h3','',d.special.title),node('p','',d.special.text));schema.append(special)}
-      const flow=section(d.flowTitle,'flow-section');flow.append(node('p','section-intro',d.flowIntro));
+      d.rules.forEach((rule,i)=>{const card=node('article','rule-card rule-card-'+((i%5)+1));const top=node('div','rule-card-top');top.append(node('span','rule-index',String(i+1).padStart(2,'0')),node('h3','',rule.title));card.append(top);if(rule.ar){const ar=node('div','arabic-example',rule.ar);ar.lang='ar';ar.dir='rtl';card.append(ar)}card.append(audienceList(view.rules[i].points));if(lessonNumber===1&&i===3){const alifs=node('div','alif-panel');alifs.append(node('h4','',view.alifs.title));const grid=node('div','alif-grid');view.alifs.items.forEach(([word,ref])=>{const item=node('div','alif-item');const a=node('span','',word);a.lang='ar';a.dir='rtl';item.append(a);if(ref)item.append(node('small','',ref));grid.append(item)});alifs.append(grid,node('p','alif-note',view.alifs.note));card.append(alifs)}const cue=node('p','teacher-cue',view.rules[i].teacher);cue.dataset.label=lang==='tt'?'УКЫТУЧЫГА':'ПРЕПОДАВАТЕЛЮ';card.append(cue);cards.append(card)});schema.append(cards);
+      const flow=section(d.flowTitle,'flow-section');
       const timeline=node('div','timeline');
-      d.flow.forEach((step,i)=>{const item=node('article','timeline-item');item.append(node('span','timeline-num',String(i+1).padStart(2,'0')));const body=node('div');body.append(node('h3','',step.title),node('p','',step.teacher),node('p','student-action',d.studentLabel+' '+step.student));item.append(body);timeline.append(item)});flow.append(timeline);
-      const practice=section(d.practiceTitle,'practice-section');practice.append(node('p','section-intro',d.practiceIntro));
+      d.flow.forEach((step,i)=>{const item=node('article','timeline-item');item.append(node('span','timeline-num',String(i+1).padStart(2,'0')));const body=node('div');body.append(node('h3','',step.title),node('p','flow-teacher',view.flow[i][0]),node('p','student-action',view.flow[i][1]));item.append(body);timeline.append(item)});flow.append(timeline);
+      const practice=section(d.practiceTitle,'practice-section');
       const practices=node('div','practice-grid');
-      d.practices.forEach((p,i)=>{const item=node('article','practice-card');item.append(node('span','practice-number',String(i+1).padStart(2,'0')),node('h3','',p.title));if(p.ar){const ar=node('div','arabic-example',p.ar);ar.lang='ar';ar.dir='rtl';item.append(ar)}item.append(node('p','',p.task));const details=node('details','answer-reveal');details.append(node('summary','',d.answerLabel),node('p','',p.answer));item.append(details);practices.append(item)});practice.append(practices);
+      d.practices.forEach((p,i)=>{const item=node('article','practice-card');item.append(node('span','practice-number',String(i+1).padStart(2,'0')),node('h3','',p.title));if(p.ar){const ar=node('div','arabic-example',p.ar);ar.lang='ar';ar.dir='rtl';item.append(ar)}item.append(node('p','',view.practice[i]));const details=node('details','answer-reveal');details.append(node('summary','',d.answerLabel),node('p','',view.answers[i]));item.append(details);practices.append(item)});practice.append(practices);
       const mistakes=section(d.mistakesTitle,'mistake-section');const errorList=node('div','mistake-list');
-      d.mistakes.forEach(m=>{const item=node('article','mistake-card');item.append(node('p','mistake-name',m.error),node('p','mistake-fix',m.fix));errorList.append(item)});mistakes.append(errorList);
-      const check=section(d.checkTitle,'check-section');check.append(node('p','section-intro',d.checkIntro));const list=node('ul','check-list');d.checks.forEach(x=>list.append(node('li','',x)));check.append(list);
+      view.mistakes.forEach(([error,fix])=>{const item=node('article','mistake-card');item.append(node('p','mistake-name',error),node('p','mistake-fix','✓ '+fix));errorList.append(item)});mistakes.append(errorList);
+      const check=section(d.checkTitle,'check-section');check.append(audienceList(view.checks));
       const scale=node('div','assessment-scale');scale.append(node('strong','',lang==='tt'?'Укытучы билгели:':'Отметка преподавателя:'));(lang==='tt'?['Үзе укый','Төзәтү белән укый','Кабатларга кирәк']:['Читает самостоятельно','Читает после поправки','Нужно повторить']).forEach(t=>scale.append(node('span','',t)));check.append(scale);
-      const home=section(d.homeTitle,'home-section');home.append(node('p','',d.home));
-      if(d.teacherNote){const n=node('aside','teacher-note');n.append(node('h3','',d.teacherNote.title),node('p','',d.teacherNote.text));home.append(n)}
+      const home=section(d.homeTitle,'home-section');home.append(audienceList(view.home));
       const bottom=node('nav','lesson-bottom-nav');const back=node('a','back','← '+(lang==='tt'?'Картага кайту':'Вернуться к карте'));back.href='index.html?lang='+lang+'#map';bottom.append(back);if(!next.hidden){const f=node('a','next-action',lang==='tt'?'Киләсе дәрес →':'Следующее занятие →');f.href=next.href;bottom.append(f)}root.append(bottom);
     }
     document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);render()}));
