@@ -99,7 +99,7 @@
         const title=document.createElement('strong'); title.textContent=item[lang==='tt'?0:1];
         const source=document.createElement('small'); source.textContent=(lang==='tt'?'Укучы дәресләре: ':'Уроки ученика: ')+item[2];
         body.append(title,source); card.append(number,body);
-        if(i<3){const open=document.createElement('button');open.type='button';open.textContent='›';open.setAttribute('aria-label',lang==='tt'?((i+1)+' нче дәресне ачу'):('Открыть занятие '+(i+1)));open.addEventListener('click',()=>{location.href='lesson.html?n='+(i+1)+'&lang='+lang});card.append(open)}
+        if(i<6){const open=document.createElement('button');open.type='button';open.textContent='›';open.setAttribute('aria-label',lang==='tt'?((i+1)+' нче дәресне ачу'):('Открыть занятие '+(i+1)));open.addEventListener('click',()=>{location.href='lesson.html?n='+(i+1)+'&lang='+lang});card.append(open)}
         container.append(card);
       });
     }

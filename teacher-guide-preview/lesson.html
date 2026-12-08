@@ -33,14 +33,18 @@
   <script src="lesson-data.js"></script>
   <script src="lesson-data-more.js"></script>
   <script src="presentation-data.js"></script>
+  <script src="lesson-next.js"></script>
   <script>
-    const lessonNumber = Math.min(3,Math.max(1,Number(new URLSearchParams(location.search).get('n'))||1));
+    const lessonNumber = Math.min(6,Math.max(1,Number(new URLSearchParams(location.search).get('n'))||1));
     const data=window.METHOD_LESSONS[lessonNumber];
     let lang=new URLSearchParams(location.search).get('lang')==='ru'?'ru':'tt';
     const decisionLines={
       1:{tt:'Билге → сәбәп → тоташтыру яки туктау → озынлык → уку',ru:'Знак → причина → соединение или остановка → длина → чтение'},
       2:{tt:'Аерым хәрефме? → исеме · Сүзме? → һәмзә кайда? → уку',ru:'Отдельная буква? → её имя · Слово? → где хамза? → чтение'},
-      3:{tt:'Мәдд яки лин? → сүкүн даимиме? → үлчәм → уку',ru:'Мадд или лин? → постоянный ли сукун? → длина → чтение'}
+      3:{tt:'Мәдд яки лин? → сүкүн даимиме? → үлчәм → уку',ru:'Мадд или лин? → постоянный ли сукун? → длина → чтение'},
+      4:{tt:'Сүз башымы? → һәмзәне укы · Сүзләр кушыламы? → һәмзәне төшер → уку',ru:'Начало слова? → произнеси хамзу · Соединяем? → опусти хамзу → прочитай'},
+      5:{tt:'نْ яки тәнвин → киләсе хәреф → ачык укыргамы, кушаргамы?',ru:'نْ или танвин → следующая буква → читать ясно или слить?'},
+      6:{tt:'Киләсе хәреф → م ن / و ي / ل ر → гуннә бармы? → уку',ru:'Следующая буква → م ن / و ي / ل ر → есть ли гунна? → чтение'}
     };
     function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
     function arabic(text){const el=node('span','arabic-inline',text);el.lang='ar';el.dir='rtl';return el}
@@ -56,7 +60,7 @@
       document.getElementById('mapLink').href='index.html?lang='+lang+'#map';
       document.getElementById('lessonFooter').textContent=lang==='tt'?'Тәҗвид 2 · Укытучы өчен методик кулланма':'Таджвид 2 · Методическое пособие для преподавателя';
       const prev=document.getElementById('prevLink'),next=document.getElementById('nextLink');
-      prev.hidden=lessonNumber===1;next.hidden=lessonNumber===3;
+      prev.hidden=lessonNumber===1;next.hidden=lessonNumber===6;
       if(!prev.hidden){prev.href='lesson.html?n='+(lessonNumber-1)+'&lang='+lang;prev.textContent=lang==='tt'?'← Алдагы дәрес':'← Предыдущее занятие'}
       if(!next.hidden){next.href='lesson.html?n='+(lessonNumber+1)+'&lang='+lang;next.textContent=lang==='tt'?'Киләсе дәрес →':'Следующее занятие →'}
       document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
