@@ -100,7 +100,7 @@
     function renderMap(){
       const container=document.getElementById('mapCards'); container.replaceChildren();
       lessons.forEach((item,i)=>{
-        const ready=i<6;
+        const ready=i<15;
         const card=document.createElement(ready?'a':'article');
         card.className='map-card'+(i===0?' first':'')+(ready?' ready':' upcoming');
         if(ready){

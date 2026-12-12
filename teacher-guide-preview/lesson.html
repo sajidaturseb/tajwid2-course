@@ -34,8 +34,18 @@
   <script src="lesson-data-more.js"></script>
   <script src="presentation-data.js"></script>
   <script src="lesson-next.js"></script>
+  <script src="lesson-core.js?v=20261212"></script>
+  <script src="lesson-7.js?v=20261212"></script>
+  <script src="lesson-8.js?v=20261212"></script>
+  <script src="lesson-9.js?v=20261212"></script>
+  <script src="lesson-10.js?v=20261212"></script>
+  <script src="lesson-11.js?v=20261212"></script>
+  <script src="lesson-12.js?v=20261212"></script>
+  <script src="lesson-13.js?v=20261212"></script>
+  <script src="lesson-14.js?v=20261212"></script>
+  <script src="lesson-15.js?v=20261212"></script>
   <script>
-    const lessonNumber = Math.min(6,Math.max(1,Number(new URLSearchParams(location.search).get('n'))||1));
+    const lessonNumber = Math.min(15,Math.max(1,Number(new URLSearchParams(location.search).get('n'))||1));
     const data=window.METHOD_LESSONS[lessonNumber];
     let lang=new URLSearchParams(location.search).get('lang')==='ru'?'ru':'tt';
     const decisionLines={
@@ -46,6 +56,7 @@
       5:{tt:'نْ яки тәнвин → киләсе хәреф → ачык укыргамы, кушаргамы?',ru:'نْ или танвин → следующая буква → читать ясно или слить?'},
       6:{tt:'Киләсе хәреф → م ن / و ي / ل ر → гуннә бармы? → уку',ru:'Следующая буква → م ن / و ي / ل ر → есть ли гунна? → чтение'}
     };
+    Object.assign(decisionLines,window.METHOD_DECISIONS||{});
     function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
     function arabic(text){const el=node('span','arabic-inline',text);el.lang='ar';el.dir='rtl';return el}
     function audienceList(items){const list=node('ul','audience-list');items.forEach(t=>list.append(node('li','',t)));return list}
@@ -60,7 +71,7 @@
       document.getElementById('mapLink').href='index.html?lang='+lang+'#map';
       document.getElementById('lessonFooter').textContent=lang==='tt'?'Тәҗвид 2 · Укытучы өчен методик кулланма':'Таджвид 2 · Методическое пособие для преподавателя';
       const prev=document.getElementById('prevLink'),next=document.getElementById('nextLink');
-      prev.hidden=lessonNumber===1;next.hidden=lessonNumber===6;
+      prev.hidden=lessonNumber===1;next.hidden=lessonNumber===15;
       if(!prev.hidden){prev.href='lesson.html?n='+(lessonNumber-1)+'&lang='+lang;prev.textContent=lang==='tt'?'← Алдагы дәрес':'← Предыдущее занятие'}
       if(!next.hidden){next.href='lesson.html?n='+(lessonNumber+1)+'&lang='+lang;next.textContent=lang==='tt'?'Киләсе дәрес →':'Следующее занятие →'}
       document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
