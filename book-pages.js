@@ -51,6 +51,7 @@
   function render(){
     const t=dict[lang],data=lang==='ru'?window.COURSE_DATA_RU:window.COURSE_DATA;
     document.documentElement.lang=lang;
+    if(page==='lesson')document.body.dataset.palette=['amber','rose','sage','lilac','sea'][(number-1)%5];
     if(page==='index')document.title=t.brand;
     const description=document.querySelector('meta[name=description]');if(description)description.content=t.subtitle;
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
