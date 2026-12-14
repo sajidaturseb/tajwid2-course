@@ -90,4 +90,57 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{max-width:520px;margin:auto}.parts{grid-template-columns:1fr}.part:last-child:nth-child(odd){grid-column:auto}}
 @media(max-width:650px){body{font-size:20px}.wrap{width:calc(100% - 20px)}.topbar-inner{min-height:70px}.brand{font-size:16px;gap:8px}.brand i{width:34px;height:34px;font-size:20px}.switch button{font-size:15px;padding:8px 10px}.hero{margin:12px auto 24px;padding:19px;border-radius:20px;gap:22px}.hero-copy h1{font-size:52px;margin:10px 0}.hero-copy p{font-size:23px}.book-facts span{font-size:18px}.book-note{padding:27px 24px}.book-note:after{font-size:55px}.book-note h2{font-size:42px}.book-note p{font-size:23px}.book-note .small{font-size:21px}.contents{padding:25px 22px}.contents h2{font-size:49px}.contents-search{font-size:21px}.part{padding:20px}.part h3{font-size:30px}.part li a{font-size:23px;grid-template-columns:36px 1fr}.part li b{font-size:20px}.lesson-intro{font-size:18px}.lesson-head{padding:28px 23px}.lesson-kicker{font-size:16px}.lesson-kicker b{width:48px;height:48px;font-size:24px}.lesson-head h1{font-size:clamp(35px,9vw,42px);overflow-wrap:normal}.lesson-head p{font-size:23px}.lesson-body{padding:25px 22px}.lesson-section{padding:31px 0}.lesson-section h2{font-size:34px;gap:12px}.sec-num{width:42px;height:42px;font-size:17px}.prose p{font-size:23px}.prose h3{font-size:29px}.selfcheck h2{font-size:35px}.selfcheck summary,.selfcheck .answer{font-size:22px}.lesson-nav{padding:20px 22px}.lesson-nav a{font-size:18px}}
 @media(max-width:390px){.brand{font-size:14px}.switch button{font-size:14px;padding:7px}.part li a,.prose p{font-size:22px}.lesson-head h1{font-size:35px}}
+
+/* Five gentle palettes keep adjacent lessons visually distinct. */
+body[data-palette="amber"]{--page-accent:#9b581b;--page-dark:#63391d;--page-soft:#fff1d2;--page-light:#f6d79d;--page-glow:#f2c99a}
+body[data-palette="rose"]{--page-accent:#9b4561;--page-dark:#693047;--page-soft:#fbe8ee;--page-light:#f0c4d2;--page-glow:#f4d0d5}
+body[data-palette="sage"]{--page-accent:#47734b;--page-dark:#31563a;--page-soft:#e9f3e5;--page-light:#cce2c4;--page-glow:#d6e8c9}
+body[data-palette="lilac"]{--page-accent:#70568b;--page-dark:#513d6b;--page-soft:#f1eafb;--page-light:#ddd0ee;--page-glow:#e3d5ee}
+body[data-palette="sea"]{--page-accent:#34747d;--page-dark:#285760;--page-soft:#e3f3f4;--page-light:#bfe0e3;--page-glow:#c9e6df}
+body[data-page="lesson"]{background:radial-gradient(circle at 5% 0,var(--page-glow),transparent 560px),radial-gradient(circle at 96% 28%,var(--page-soft),transparent 650px),#fffaf3}
+body[data-page="lesson"] .topbar{border-color:var(--page-light)}
+body[data-page="lesson"] .brand i,body[data-page="lesson"] .switch button[aria-pressed=true]{background:var(--page-accent);border-color:var(--page-light)}
+.lesson-intro .back-link,.lesson-intro .lesson-count{color:var(--page-accent)}
+.lesson-head{background:radial-gradient(circle at 90% 5%,var(--page-glow),transparent 295px),linear-gradient(120deg,#fffdfa,var(--page-soft) 85%);border-color:var(--page-light)}
+.lesson-head:before{background:linear-gradient(90deg,var(--page-accent),var(--page-light),var(--page-accent))}
+.lesson-kicker{color:var(--page-accent)}
+.lesson-kicker b{background:var(--page-accent);border-color:var(--page-light)}
+.lesson-head h1{color:var(--page-dark)}
+.lesson-head p{color:#5d544d}
+.lesson-section{--section-accent:#47734b;--section-soft:#e9f3e5}
+.lesson-section:nth-child(5n+2){--section-accent:#9b4561;--section-soft:#fbe8ee}
+.lesson-section:nth-child(5n+3){--section-accent:#70568b;--section-soft:#f1eafb}
+.lesson-section:nth-child(5n+4){--section-accent:#34747d;--section-soft:#e3f3f4}
+.lesson-section:nth-child(5n+5){--section-accent:#9b581b;--section-soft:#fff1d2}
+.lesson-section h2{color:var(--section-accent);background:var(--section-soft);border-left:6px solid var(--section-accent);border-radius:0 15px 15px 0;padding:17px 20px}
+.lesson-section h2 .sec-num{color:var(--section-accent);border-color:currentColor;background:#fffdf9}
+.prose-item{--item-accent:#9b4561;--item-soft:#f9e3ea;padding:13px 0 0}
+.prose-item:nth-child(5n+2){--item-accent:#47734b;--item-soft:#e6f1e2}
+.prose-item:nth-child(5n+3){--item-accent:#70568b;--item-soft:#ede3f7}
+.prose-item:nth-child(5n+4){--item-accent:#34747d;--item-soft:#def0f0}
+.prose-item:nth-child(5n+5){--item-accent:#9b581b;--item-soft:#fff0d2}
+.prose-item h3{display:inline;margin:0;color:var(--item-accent);background:linear-gradient(transparent 65%,var(--item-soft) 65%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.prose-item p{margin-top:13px}
+.prose .subhead{color:var(--page-accent);border-bottom:2px solid var(--page-light);padding-bottom:10px}
+.prose .example{background:#eaf4e8;border-color:#5d8a57;color:#33513a}
+.prose .important{background:#fcebf0;border-color:#c77a95;color:#6d3449}
+.prose .explain{background:#e7f2f4;border-color:#4b9199;color:#2d5a60}
+.prose .key-rule{background:#eee5f8;border-color:#9878b0;color:#523d68}
+.selfcheck{background:linear-gradient(135deg,#f3ebfa,#fff2e3);border-color:#d8c3e9}
+.selfcheck .eyebrow,.selfcheck h2{color:#664c82}
+.selfcheck details{border-color:#dccce9}
+.selfcheck summary:before{color:#9b4561}
+.selfcheck details[open] summary{background:#f7f0fb;border-color:#dccce9}
+.lesson-nav{background:var(--page-soft);border-color:var(--page-light)}
+.lesson-nav a{color:var(--page-accent)}
+.part{--part-accent:#9b581b;--part-soft:#fff2dc;border-color:#e4c28f;background:linear-gradient(160deg,#fffdfa,var(--part-soft))}
+.part:nth-child(5n+2){--part-accent:#9b4561;--part-soft:#fbeaf0;border-color:#e6c1cf}
+.part:nth-child(5n+3){--part-accent:#47734b;--part-soft:#ecf5e8;border-color:#c8dfc7}
+.part:nth-child(5n+4){--part-accent:#70568b;--part-soft:#f3ecfa;border-color:#d9cae8}
+.part:nth-child(5n+5){--part-accent:#34747d;--part-soft:#e8f5f4;border-color:#bedfe1}
+.part-num,.part li b{color:var(--part-accent)}
+.part h3{color:var(--part-accent)}
+.part-head{border-color:var(--part-accent)}
+.part li a:hover{color:var(--part-accent)}
+@media(max-width:650px){.lesson-section h2{padding:14px 13px;border-left-width:5px}.lesson-section h2 .sec-num{width:39px;height:39px}}
 @media print{body{background:white}.topbar,.switch,.start-link,.contents-search,.lesson-nav{display:none!important}.hero,.contents,.lesson,.book-note{box-shadow:none}.lesson-section{break-inside:avoid}}
