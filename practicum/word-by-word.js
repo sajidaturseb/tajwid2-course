@@ -14,7 +14,7 @@ const ui = {
   ru: {
     contents:'← Содержание', brand:'Практикум «Тәҗвид 2»', hero: 'Прочитайте слово, найдите правило и откройте объяснение.',
     study:'С объяснением', practice:'Проверяю себя', verse:'АЯТ ЦЕЛИКОМ', word:'ТЕКУЩЕЕ СЛОВО',
-    analysis:'Разбор слова', reveal:'Показать разбор', hide:'Скрыть разбор',
+    analysis:'Разбор слова', reveal:'Показать разбор', hide:'Скрыть разбор', boundary:'На стыке двух слов',
     noRule:'Прочитайте слово. Отдельного номера правила в этом слове по нашей таблице нет.',
     previous:'← Предыдущее слово', next:'Следующее слово →', conclusion:'Итог',
     local:'Номера правил приведены по учебной таблице «Тәҗвид 2».',
@@ -25,7 +25,7 @@ const ui = {
   tt: {
     contents:'← Эчтәлек', brand:'«Тәҗвид 2» практикумы', hero:'Сүзне укыгыз, кагыйдәне табыгыз һәм аңлатмасын ачыгыз.',
     study:'Аңлатма белән', practice:'Үзем тикшерәм', verse:'АЯТ ТУЛЫСЫНЧА', word:'ХӘЗЕРГЕ СҮЗ',
-    analysis:'Сүзне тикшерү', reveal:'Аңлатманы күрсәтү', hide:'Аңлатманы яшерү',
+    analysis:'Сүзне тикшерү', reveal:'Аңлатманы күрсәтү', hide:'Аңлатманы яшерү', boundary:'Ике сүз кушылган урында',
     noRule:'Сүзне укыгыз. Безнең таблицада бу сүзгә аерым кагыйдә номеры куелмаган.',
     previous:'← Алдагы сүз', next:'Киләсе сүз →', conclusion:'Нәтиҗә',
     local:'Кагыйдә номерлары «Тәҗвид 2» уку таблицасы буенча бирелгән.',
@@ -72,7 +72,54 @@ let revealed = false;
 let language = 'ru';
 try { language = localStorage.getItem('tajwid-practicum-language') === 'tt' ? 'tt' : 'ru'; } catch (_) {}
 
-function renderPlace(entry, translated, index) {
+const arabicClusters = value => String(value).match(/\P{M}\p{M}*/gu) || [];
+const finalNasal = value => /(?:نْ?|[ًٌٍ]ا?)$/u.test(value);
+const finalMim = value => /مْ$/u.test(value);
+
+function boundaryFor(entry, stepIndex) {
+  const [,,numbers,why] = entry;
+  const {word} = steps[stepIndex];
+  const before = steps[stepIndex - 1];
+  const after = steps[stepIndex + 1];
+  const number = numbers[0];
+  if ((numbers.includes(14) && word.text.includes('ٱ') ||
+       (numbers.some(n => n === 45 || n === 46) && /перед именем Аллаха/i.test(why))) && before) {
+    return {first:before.word.text, second:word.text, number, direction:'previous'};
+  }
+  if (!after || after.ayat !== steps[stepIndex].ayat) return null;
+  const crosses = numbers.includes(9) ||
+    (numbers.includes(2) && /следующ/i.test(why)) ||
+    (numbers.includes(3) && /следующ/i.test(why)) ||
+    (numbers.includes(5) && /следующ/i.test(why)) ||
+    (numbers.some(n => [16,17,18,19,21].includes(n)) && finalNasal(word.text)) ||
+    (numbers.includes(25) && finalMim(word.text));
+  return crosses ? {first:word.text, second:after.word.text, number, direction:'next'} : null;
+}
+
+function highlightedWord(value, which, boundary) {
+  const clusters = arabicClusters(value);
+  let indices = [];
+  if (which === 'first') {
+    if (boundary.number === 5 && boundary.direction === 'next') {
+      const start = clusters.findLastIndex(cluster => cluster.includes('ه'));
+      indices = clusters.map((_,i)=>i).filter(i=>i >= Math.max(0,start));
+    } else if (boundary.direction === 'next' && [16,17,18,19,21].includes(boundary.number)) {
+      const tanwin = clusters.findLastIndex(cluster => /[ًٌٍ]/u.test(cluster));
+      const nun = clusters.findLastIndex(cluster => cluster.includes('ن'));
+      indices = [tanwin >= 0 ? tanwin : nun >= 0 ? nun : clusters.length - 1];
+    } else {
+      indices = [clusters.length - 1];
+    }
+  } else {
+    const wasl = clusters.findIndex(cluster => cluster.includes('ٱ'));
+    indices = [boundary.direction === 'previous' && wasl >= 0 ? wasl : 0];
+  }
+  return clusters.map((cluster,i) => indices.includes(i)
+    ? `<span class="contact-point">${escapeHtml(cluster)}</span>`
+    : escapeHtml(cluster)).join('');
+}
+
+function renderPlace(entry, translated, index, stepIndex) {
   const [fragment, russianTitle, numbers, russianWhy] = entry;
   const [tatarTitle, tatarWhy] = translated[index];
   const heading = language === 'tt' ? tatarTitle : russianTitle;
@@ -80,8 +127,12 @@ function renderPlace(entry, translated, index) {
   const ruleName = number => language === 'tt' ? names[number] : rulebook[number].name;
   const chips = numbers.map(number => `<span class="rule-chip ${category[number] || 'mad-basic'}"><b>${number}</b>${escapeHtml(ruleName(number))}</span>`).join('');
   const result = numbers.map(number => `№ ${number} — ${ruleName(number)}`).join('; ');
-  return `<section class="place">
-    <span class="place-fragment" lang="ar" dir="rtl">${escapeHtml(fragment)}</span>
+  const boundary = boundaryFor(entry,stepIndex);
+  const example = boundary
+    ? `<div class="word-connection"><span class="connection-label">${ui[language].boundary}</span><span class="connection-pair" lang="ar" dir="rtl"><span>${highlightedWord(boundary.first,'first',boundary)}</span> <span>${highlightedWord(boundary.second,'second',boundary)}</span></span></div>`
+    : `<span class="place-fragment" lang="ar" dir="rtl">${escapeHtml(fragment)}</span>`;
+  return `<section class="place${boundary ? ' cross-word' : ''}">
+    ${example}
     <div><div class="rule-chips">${chips}</div><h3 class="place-name">${escapeHtml(heading)}</h3>
     <p class="why">${escapeHtml(why)}</p>
     <p class="rule-conclusion"><span>${ui[language].conclusion}:</span> ${escapeHtml(result)}.</p></div>
@@ -105,7 +156,7 @@ function render() {
   wordCard.classList.toggle('revealed', revealed);
   wordAnalysis.innerHTML = `<button type="button" class="reveal" aria-expanded="${revealed}">${revealed ? labels.hide : labels.reveal}</button>` +
     (entries.length
-      ? `<div class="analysis"><h2 class="analysis-heading">${labels.analysis}</h2>${entries.map((entry,index) => renderPlace(entry,translated,index)).join('')}</div>`
+      ? `<div class="analysis"><h2 class="analysis-heading">${labels.analysis}</h2>${entries.map((entry,index) => renderPlace(entry,translated,index,current)).join('')}</div>`
       : `<p class="analysis no-rule">${labels.noRule}</p>`);
   previousWord.disabled = current === 0;
   nextWord.disabled = current === steps.length - 1;
