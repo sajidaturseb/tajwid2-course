@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Аль-Фатиха · Чтение по словам · Практикум Тәҗвид 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="index.html">Аль-Вакт<small class="ru">Практикум «Тәҗвид 1»</small><small class="tt">«Тәҗвид 1» практикумы</small></a>
+    <div class="switch" role="group" aria-label="Язык / Тел"><button data-lang="ru" type="button">Русский</button><button data-lang="tt" type="button">Татарча</button></div>
+  </header>
+
+  <section class="cover lesson-cover">
+    <div class="rings" aria-hidden="true"></div>
+    <div class="kicker ru">ПОЛНЫЙ ОБРАЗЕЦ · СУРА 01</div>
+    <div class="kicker tt">ТУЛЫ ҮРНӘК · 01 НЧЕ СҮРӘ</div>
+    <h1 class="ru">Аль-Фатиха <span>Читаем по словам</span></h1>
+    <h1 class="tt">Әл-Фатиха <span>Сүзләп укыйбыз</span></h1>
+    <p class="ru">Читаем аят по порядку. Встретив букву с сукуном, определяем её свойства и махрадж. У шадды первая часть тоже с сукуном.</p>
+    <p class="tt">Аятьне тәртип белән укыйбыз. Сәкенле хәреф очраса, аның сыйфатларын һәм мәхраҗын билгелибез. Шәһдәнең беренче өлеше дә сәкенле.</p>
+  </section>
+
+  <div class="lesson-header">
+    <span class="back ru">Просмотр на телефоне</span><span class="back tt">Телефонда карау</span>
+    <div class="progress-copy" id="progress-copy"></div>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+  <nav class="verse-nav" id="verse-nav" aria-label="Аяты / Аятьләр"></nav>
+  <button class="return-word" id="return-to-word" type="button" hidden></button>
+
+  <main class="practice reading-practice" id="practice">
+    <div class="exercise-top">
+      <div>
+        <div class="kicker ru">ЧТЕНИЕ И РАЗБОР</div><div class="kicker tt">УКУ ҺӘМ ТИКШЕРҮ</div>
+        <h2 id="verse-title"></h2>
+        <p class="ru">Прочитайте весь аят, затем переходите от слова к слову справа налево.</p>
+        <p class="tt">Бөтен аятьне укыгыз, аннары сүздән сүзгә уңнан сулга күчегез.</p>
+      </div>
+      <div class="number-tile" id="number-tile"></div>
+    </div>
+    <div class="verse-box arabic" id="verse" lang="ar"></div>
+    <div class="reading-intro ru">Задача: при чтении находить буквы с сукуном и разбирать их свойства.</div>
+    <div class="reading-intro tt">Бурыч: укыганда сәкенле хәрефләрне табу һәм аларның сыйфатларын тикшерү.</div>
+    <div class="word-flow" id="word-flow"></div>
+    <div class="actions verse-actions">
+      <button class="secondary" id="prev-verse" type="button"></button>
+      <button class="primary" id="next-verse" type="button"></button>
+    </div>
+    <p class="lesson-foot ru">В пределах суры новый подробный разбор каждой буквы дан один раз. В следующих словах продолжайте читать её осознанно.</p>
+    <p class="lesson-foot tt">Бу сүрәдә һәр хәрефнең җентекле тикшерүе бер тапкыр бирелә. Киләсе сүзләрдә аны аңлап укыгыз.</p>
+  </main>
+</div>
+<script src="../fatiha-word-data.js"></script>
+<script src="fatiha-data.js"></script>
+<script>window.READING_INDEX_URL='index.html';</script>
+<script src="app.js"></script>
+</body>
+</html>
