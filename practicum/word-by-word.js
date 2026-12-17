@@ -3,9 +3,10 @@ const {surah, rulebook} = data;
 const steps = surah.ayat.flatMap(ayat => ayat.words.map((word, wordIndex) => ({ayat, word, wordIndex})));
 const entriesFor = (table, ayat, word, wordIndex) => table[`${ayat.number}:${wordIndex}`] || table[word.text] || [];
 const category = {
-  1:'mad-basic', 2:'mad-basic', 5:'mad-basic', 9:'mad-stop', 10:'mad-stop', 11:'mad-lazim',
-  14:'wasl', 16:'nun', 19:'nun', 25:'mim', 30:'article', 31:'article',
-  34:'ra', 45:'allah', 46:'allah', 48:'stop', 52:'stop'
+  1:'mad-basic', 2:'mad-basic', 4:'mad-stop', 5:'mad-basic', 8:'mad-stop', 9:'mad-stop', 10:'mad-stop', 11:'mad-lazim',
+  14:'wasl', 16:'nun', 17:'nun', 18:'nun', 19:'nun', 21:'nun', 25:'mim', 26:'nun', 28:'nun',
+  30:'article', 31:'article', 33:'ra', 34:'ra', 40:'ra',
+  45:'allah', 46:'allah', 48:'stop', 52:'stop'
 };
 const ui = {
   ru: {
@@ -14,7 +15,7 @@ const ui = {
     analysis:'Разбор слова', reveal:'Показать разбор', hide:'Скрыть разбор',
     noRule:'Прочитайте слово. Отдельного номера правила в этом слове по нашей таблице нет.',
     previous:'← Предыдущее слово', next:'Следующее слово →', conclusion:'Итог',
-    local:'Локальный образец для проверки объяснений. Публикация ещё не выполнена.',
+    local:'Номера правил приведены по учебной таблице «Тәҗвид 2».',
     progress:(a,total)=>`Аят ${a} из ${total}`,
     position:(n,total,all,allTotal)=>`Слово ${n} из ${total} · ${all} из ${allTotal}`,
     eyebrow:(number,total)=>`СУРА ${number} · ${total} АЯТОВ`
@@ -25,7 +26,7 @@ const ui = {
     analysis:'Сүзне тикшерү', reveal:'Аңлатманы күрсәтү', hide:'Аңлатманы яшерү',
     noRule:'Сүзне укыгыз. Безнең таблицада бу сүзгә аерым кагыйдә номеры куелмаган.',
     previous:'← Алдагы сүз', next:'Киләсе сүз →', conclusion:'Нәтиҗә',
-    local:'Аңлатмаларны тикшерү өчен җирле үрнәк. Әлегә бастырылмаган.',
+    local:'Кагыйдә номерлары «Тәҗвид 2» уку таблицасы буенча бирелгән.',
     progress:(a,total)=>`${a} нче аять · барлыгы ${total}`,
     position:(n,total,all,allTotal)=>`${n} нче сүз · бу аятьтә ${total} · барлыгы ${all}/${allTotal}`,
     eyebrow:(number,total)=>`${number} НЧЕ СҮРӘ · ${total} АЯТЬ`
