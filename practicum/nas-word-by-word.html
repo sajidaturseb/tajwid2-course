@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ан-Нас · Практикум «Тәҗвид 2»</title>
+  <meta name="description" content="Сура Ан-Нас: практикум по таджвиду, слово за словом.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ан-Нас · Практикум «Тәҗвид 2»">
+  <meta property="og:description" content="Разбор 20 слов с объяснением правил. Русский / Татарча.">
+  <meta property="og:image" content="https://sajidaturseb.github.io/tajwid2-course/practicum/nas-cover.png?v=20261217">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="fatiha-word-by-word.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">ت</span><span>Аль-Вакт <small data-i18n="brand">Практикум «Тәҗвид 2»</small></span></a>
+      <div class="top-actions"><div class="language-bar" role="group" aria-label="Язык / Тел"><button type="button" class="language active" data-language="ru" aria-pressed="true">Русский</button><button type="button" class="language" data-language="tt" aria-pressed="false">Татарча</button></div><a class="top-link" href="index.html" data-i18n="contents">← Содержание</a></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p id="surahEyebrow" class="eyebrow">СУРА 114 · ЧЕТЫРЕ АЯТА</p>
+      <h1><span id="surahName">Ан-Нас</span> <span lang="ar" dir="rtl">الناس</span></h1>
+      <p data-i18n="hero">Прочитайте слово, найдите правило и откройте объяснение.</p>
+    </section>
+    <div class="mode-bar" role="group" aria-label="Режим просмотра">
+      <button id="studyMode" class="mode active" type="button" aria-pressed="true" data-i18n="study">С объяснением</button>
+      <button id="practiceMode" class="mode" type="button" aria-pressed="false" data-i18n="practice">Проверяю себя</button>
+    </div>
+    <section class="lesson" aria-live="polite">
+      <div class="step-heading"><p id="progress" class="progress"></p><p id="wordPosition" class="word-position"></p></div>
+      <div class="verse-card">
+        <p data-i18n="verse">АЯТ ЦЕЛИКОМ</p>
+        <div class="arabic-scroll"><div id="verse" class="verse" lang="ar" dir="rtl"></div></div>
+      </div>
+      <article class="word-card">
+        <p class="word-kicker" data-i18n="word">ТЕКУЩЕЕ СЛОВО</p>
+        <div class="arabic-scroll word-scroll"><div id="currentWord" class="current-word" lang="ar" dir="rtl"></div></div>
+        <div id="wordAnalysis"></div>
+      </article>
+      <div class="navigation">
+        <button id="previousWord" type="button" data-i18n="previous">← Предыдущее слово</button>
+        <button id="nextWord" class="next" type="button" data-i18n="next">Следующее слово →</button>
+      </div>
+    </section>
+    <p class="local-note" data-i18n="local">Номера правил приведены по учебной таблице «Тәҗвид 2».</p>
+  </main>
+  <script src="nas-word-data.js"></script>
+  <script src="nas-word-places.js"></script>
+  <script src="nas-word-tt.js"></script>
+  <script src="rule-names-tt.js"></script>
+  <script>window.WORD_PRACTICUM = {data:TAJWID_NAS_DATA, places:NAS_WORD_PLACES, tatar:NAS_WORD_TATAR, names:TAJWID_RULE_NAMES_TT, title:{ru:'Ан-Нас',tt:'Ән-Нәс'}};</script>
+  <script src="word-by-word.js"></script>
+</body>
+</html>
