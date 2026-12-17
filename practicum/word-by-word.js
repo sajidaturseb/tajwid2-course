@@ -8,6 +8,8 @@ const category = {
   30:'article', 31:'article', 33:'ra', 34:'ra', 40:'ra',
   45:'allah', 46:'allah', 48:'stop', 52:'stop'
 };
+const ordinalRu = ['Первое', 'Второе', 'Третье', 'Четвёртое', 'Пятое', 'Шестое', 'Седьмое', 'Восьмое', 'Девятое'];
+const ordinalTt = ['Беренче', 'Икенче', 'Өченче', 'Дүртенче', 'Бишенче', 'Алтынчы', 'Җиденче', 'Сигезенче', 'Тугызынчы'];
 const ui = {
   ru: {
     contents:'← Содержание', brand:'Практикум «Тәҗвид 2»', hero: 'Прочитайте слово, найдите правило и откройте объяснение.',
@@ -16,8 +18,8 @@ const ui = {
     noRule:'Прочитайте слово. Отдельного номера правила в этом слове по нашей таблице нет.',
     previous:'← Предыдущее слово', next:'Следующее слово →', conclusion:'Итог',
     local:'Номера правил приведены по учебной таблице «Тәҗвид 2».',
-    progress:(a,total)=>`Аят ${a} из ${total}`,
-    position:(n,total,all,allTotal)=>`Слово ${n} из ${total} · ${all} из ${allTotal}`,
+    progress:(a)=>`Аят ${a}`,
+    position:(n)=>`${ordinalRu[n - 1] || `${n}-е`} слово`,
     eyebrow:(number,total)=>`СУРА ${number} · ${total} АЯТОВ`
   },
   tt: {
@@ -27,8 +29,8 @@ const ui = {
     noRule:'Сүзне укыгыз. Безнең таблицада бу сүзгә аерым кагыйдә номеры куелмаган.',
     previous:'← Алдагы сүз', next:'Киләсе сүз →', conclusion:'Нәтиҗә',
     local:'Кагыйдә номерлары «Тәҗвид 2» уку таблицасы буенча бирелгән.',
-    progress:(a,total)=>`${a} нче аять · барлыгы ${total}`,
-    position:(n,total,all,allTotal)=>`${n} нче сүз · бу аятьтә ${total} · барлыгы ${all}/${allTotal}`,
+    progress:(a)=>`${a} нче аять`,
+    position:(n)=>`${ordinalTt[n - 1] || `${n} нче`} сүз`,
     eyebrow:(number,total)=>`${number} НЧЕ СҮРӘ · ${total} АЯТЬ`
   }
 };
@@ -96,8 +98,8 @@ function render() {
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = labels[node.dataset.i18n]; });
   el('surahName').textContent = title[language];
   el('surahEyebrow').textContent = labels.eyebrow(surah.number, surah.ayat.length);
-  progress.textContent = labels.progress(ayat.number, surah.ayat.length);
-  wordPosition.textContent = labels.position(wordIndex + 1, ayat.words.length, current + 1, steps.length);
+  progress.textContent = labels.progress(ayat.number);
+  wordPosition.textContent = labels.position(wordIndex + 1);
   verse.textContent = ayat.verse;
   currentWord.textContent = word.text;
   wordCard.classList.toggle('revealed', revealed);
